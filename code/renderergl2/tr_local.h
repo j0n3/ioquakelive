@@ -1461,6 +1461,7 @@ typedef struct {
     float sunShadowScale;
 
     qboolean sunShadows;
+    qboolean sunShadowsFromMapSun; /* the sun is a stock q3map_sun, so its light is already baked */
     vec3_t sunLight;
     vec3_t sunDirection;
     vec3_t lastCascadeSunDirection;
@@ -1650,6 +1651,7 @@ extern cvar_t* r_forceSunAmbientScale;
 extern cvar_t* r_sunlightMode;
 extern cvar_t* r_drawSunRays;
 extern cvar_t* r_sunShadows;
+extern cvar_t* r_sunShadowScale;
 
 /*
 Sun shadows are drawn through the sunlight path, and both they and the ambient

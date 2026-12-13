@@ -152,6 +152,7 @@ cvar_t* r_forceSunAmbientScale;
 cvar_t* r_sunlightMode;
 cvar_t* r_drawSunRays;
 cvar_t* r_sunShadows;
+cvar_t* r_sunShadowScale;
 cvar_t* r_shadowFilter;
 cvar_t* r_shadowBlur;
 cvar_t* r_shadowMapSize;
@@ -1202,6 +1203,9 @@ void R_Register(void) {
     r_sunlightMode = ri.Cvar_Get("r_sunlightMode", "0", CVAR_ARCHIVE | CVAR_LATCH);
 
     r_sunShadows = ri.Cvar_Get("r_sunShadows", "0", CVAR_ARCHIVE | CVAR_LATCH);
+    ri.Cvar_SetDescription(r_sunShadows, "Real time shadows cast by the map's sun.\n0 off, 1 only on maps whose sky declares q3gl2_sun, 2 on any map whose sky declares a sun.\nStock maps have their sunlight baked in, so with 2 everything the sun does not reach is darkened by r_sunShadowScale.\nImplies the depth prepass and, unless r_sunlightMode says otherwise, sunlight mode 1.");
+    r_sunShadowScale = ri.Cvar_Get("r_sunShadowScale", "0.7", CVAR_ARCHIVE);
+    ri.Cvar_SetDescription(r_sunShadowScale, "Brightness kept in the shade with r_sunShadows 2, 0 to 1. 1 hides the shadows, lower is darker.");
     r_shadowFilter = ri.Cvar_Get("r_shadowFilter", "1", CVAR_ARCHIVE | CVAR_LATCH);
     r_shadowBlur = ri.Cvar_Get("r_shadowBlur", "0", CVAR_ARCHIVE | CVAR_LATCH);
     r_shadowMapSize = ri.Cvar_Get("r_shadowMapSize", "1024", CVAR_ARCHIVE | CVAR_LATCH);

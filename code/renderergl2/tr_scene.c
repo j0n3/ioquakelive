@@ -242,6 +242,7 @@ void RE_BeginScene(const refdef_t* fd) {
         VectorSet(tr.refdef.sunAmbCol, 0, 0, 0);
     } else {
         float scale = (1 << r_mapOverBrightBits->integer) / 255.0f;
+        float shadowScale = tr.sunShadowsFromMapSun ? Com_Clamp(0.0f, 1.0f, r_sunShadowScale->value) : tr.sunShadowScale;
 
         if (r_forceSun->integer)
             VectorScale(tr.sunLight, scale * r_forceSunLightScale->value, tr.refdef.sunCol);
@@ -251,12 +252,12 @@ void RE_BeginScene(const refdef_t* fd) {
         if (R_SUNLIGHT_MODE() == 1) {
             tr.refdef.sunAmbCol[0] =
                 tr.refdef.sunAmbCol[1] =
-                    tr.refdef.sunAmbCol[2] = r_forceSun->integer ? r_forceSunAmbientScale->value : tr.sunShadowScale;
+                    tr.refdef.sunAmbCol[2] = r_forceSun->integer ? r_forceSunAmbientScale->value : shadowScale;
         } else {
             if (r_forceSun->integer)
                 VectorScale(tr.sunLight, scale * r_forceSunAmbientScale->value, tr.refdef.sunAmbCol);
             else
-                VectorScale(tr.sunLight, scale * tr.sunShadowScale, tr.refdef.sunAmbCol);
+                VectorScale(tr.sunLight, scale * shadowScale, tr.refdef.sunAmbCol);
         }
     }
 

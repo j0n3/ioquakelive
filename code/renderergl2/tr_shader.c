@@ -1333,6 +1333,10 @@ static qboolean ParseShader(char** text) {
             if (!Q_stricmp(token, "q3gl2_sun") && r_sunShadows->integer) {
                 isGL2Sun = qtrue;
                 tr.sunShadows = qtrue;
+                tr.sunShadowsFromMapSun = qfalse;
+            } else if (r_sunShadows->integer >= 2 && !tr.sunShadows) {
+                tr.sunShadows = qtrue;
+                tr.sunShadowsFromMapSun = qtrue;
             }
 
             token = COM_ParseExt(text, qfalse);
